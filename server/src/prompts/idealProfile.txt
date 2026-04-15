@@ -1,0 +1,6 @@
+# Prompt v1.0 — Ideal Profile Generation
+# Used by: openai.js generateIdealProfile()
+# Last updated: 2026-04-05
+
+Genera el perfil ideal para el puesto "{{perfil}}". Responde SOLO JSON sin backticks:
+{"titulo":"string","experiencia":"string (rango años)","habilidades":["5-8 items"],"herramientas":["4-6 items"],"descripcion":"una línea"}

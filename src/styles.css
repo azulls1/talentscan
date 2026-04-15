@@ -1,0 +1,78 @@
+/* Directivas de Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Forest Design System — CSS files loaded via angular.json styles array.
+   Design tokens below are adapted from forest-theme.css for Tailwind v3. */
+:root {
+  /* Primary scale */
+  --forest-50:  #EFF2F0;
+  --forest-100: #DFE4E0;
+  --forest-200: #C9D1C8;
+  --forest-300: #9EADA3;
+  --forest-400: #7D8F84;
+  --forest-500: #5B7065;
+  --forest-600: #466053;
+  --forest-700: #304040;
+  --forest-800: #1A3036;
+  --forest-900: #04202C;
+
+  /* Accent tokens */
+  --accent:       #5B7065;
+  --accent-light: #9EADA3;
+  --accent-dark:  #304040;
+
+  /* Easing */
+  --ease-apple:  cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Durations */
+  --duration-fast:   150ms;
+  --duration-normal: 200ms;
+  --duration-slow:   300ms;
+  --stagger-delay:   60ms;
+
+  /* Radii */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* Semantic color tokens */
+  --color-bg-page:       #F7F8F7;
+  --color-bg-surface:    #FFFFFF;
+  --color-bg-hover:      #EFF2F0;
+  --color-bg-muted:      #F7F8F7;
+  --color-border:        #DFE4E0;
+  --color-border-subtle: #EFF2F0;
+  --color-text-primary:  #04202C;
+  --color-text-secondary:#304040;
+  --color-text-muted:    #7D8F84;
+  --color-text-placeholder: #9EADA3;
+  --color-text-accent:   #5B7065;
+  --color-focus-ring:    #04202C;
+}
+
+/* ─── Base ─── */
+body {
+  background-color: #F7F8F7;
+  color: #04202C;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Font Utilities ─── */
+.font-display { font-family: 'Sora', sans-serif; }
+.font-body    { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+.font-mono    { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* ─── Scrollbar (Forest style) ─── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { border-radius: 9999px; background: rgba(91, 112, 101, 0.4); }
+::-webkit-scrollbar-thumb:hover { background: rgba(4, 32, 44, 0.5); }
+* { scrollbar-width: thin; scrollbar-color: rgba(91, 112, 101, 0.4) transparent; }

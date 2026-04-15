@@ -1,0 +1,80 @@
+=============================================================
+🚀 COMANDOS PARA SUBIR A GITHUB - COPIAR Y PEGAR
+=============================================================
+
+PASO 1: Agregar todos los archivos
+-----------------------------------
+git add .
+
+
+PASO 2: Hacer commit
+---------------------
+git commit -m "Initial commit: LinkedIn Scraping con Angular 19 y n8n - Aplicación web segura con proxy Express"
+
+
+PASO 3: Crear repositorio en GitHub
+------------------------------------
+1. Ve a: https://github.com/new
+2. Nombre: linkedin-scraping
+3. Descripción: Aplicación moderna para buscar perfiles en LinkedIn con Angular 19 y n8n
+4. Público
+5. NO agregar README (ya tienes uno)
+6. Crear repositorio
+
+
+PASO 4: Conectar con GitHub
+----------------------------
+IMPORTANTE: Reemplaza "tu-usuario" con tu nombre de usuario de GitHub
+
+git remote add origin https://github.com/tu-usuario/linkedin-scraping.git
+git branch -M main
+git push -u origin main
+
+
+=============================================================
+✅ VERIFICACIÓN POST-PUSH
+=============================================================
+
+1. Ve a tu repositorio en GitHub
+2. Verifica que estos archivos ESTÉN:
+   ✅ README.md
+   ✅ package.json
+   ✅ src/
+   ✅ server/server.js
+   ✅ server/env.example (archivo de ejemplo)
+
+3. Verifica que estos archivos NO ESTÉN:
+   ❌ server/.env (tu archivo con credenciales)
+   ❌ node_modules/
+   ❌ dist/
+
+4. Busca en GitHub (barra de búsqueda):
+   "devwebhook.personalizzimo.com/webhook/0e"
+   Resultado esperado: 0 resultados o solo dominio sin ID
+
+=============================================================
+🎉 ¡LISTO! TU PROYECTO ESTÁ EN GITHUB
+=============================================================
+
+URL de tu repositorio:
+https://github.com/tu-usuario/linkedin-scraping
+
+Ahora otros pueden:
+- Ver tu código
+- Clonarlo
+- Usarlo con sus propias credenciales
+- Contribuir con pull requests
+
+=============================================================
+📝 NOTA IMPORTANTE
+=============================================================
+
+Tus credenciales reales están SOLO en tu máquina local en:
+linkedin-n8n/server/.env
+
+Este archivo NUNCA se subirá a GitHub porque está en .gitignore
+
+=============================================================
+
+
+

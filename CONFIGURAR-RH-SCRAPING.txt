@@ -1,0 +1,128 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║     🔧 CONFIGURACIÓN PARA https://rh-scraping.netlify.app        ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────────────┐
+│  PASO 1: EDITAR ARCHIVO .env                                      │
+└───────────────────────────────────────────────────────────────────┘
+
+Ubicación exacta del archivo:
+C:\Users\azull\OneDrive\Desktop\Linkedin-scraping\linkedin-n8n\server\.env
+
+
+BUSCA ESTA LÍNEA:
+─────────────────────────────────────────────────────────────────────
+ALLOWED_ORIGIN=http://localhost:4200
+
+
+CÁMBIALA POR ESTO (COPIA Y PEGA EXACTAMENTE):
+─────────────────────────────────────────────────────────────────────
+ALLOWED_ORIGINS=http://localhost:4200,https://rh-scraping.netlify.app
+
+
+⚠️  CAMBIOS IMPORTANTES:
+    1. ALLOWED_ORIGIN → ALLOWED_ORIGINS (agregar la S)
+    2. Agregar coma y la URL de Netlify sin espacios
+
+
+GUARDA EL ARCHIVO (Ctrl + S)
+
+
+┌───────────────────────────────────────────────────────────────────┐
+│  PASO 2: REINICIAR EL PROXY                                       │
+└───────────────────────────────────────────────────────────────────┘
+
+En la terminal donde está corriendo el proxy:
+
+1. Presiona:  Ctrl + C
+2. Ejecuta:   npm start
+
+
+VERIFICA QUE FUNCIONA:
+─────────────────────────────────────────────────────────────────────
+Al iniciar, debes ver ESTA línea:
+
+🔐 CORS permitido: http://localhost:4200, https://rh-scraping.netlify.app
+
+✅ Si ves las 2 URLs = CORRECTO
+❌ Si solo ves localhost:4200 = Archivo .env no actualizado
+
+
+┌───────────────────────────────────────────────────────────────────┐
+│  PASO 3: PROBAR EN NETLIFY                                        │
+└───────────────────────────────────────────────────────────────────┘
+
+1. Abrir: https://rh-scraping.netlify.app
+
+2. Hacer una búsqueda de prueba:
+   - Perfil: Desarrollador Frontend
+   - Lugar: México
+   - Click en "Buscar Perfiles"
+
+3. RESULTADO ESPERADO:
+   ✅ Los perfiles se muestran en la tabla
+   ✅ SIN mensaje de error CORS
+
+
+EN LA TERMINAL DEL PROXY:
+─────────────────────────────────────────────────────────────────────
+ANTES (Error):
+⚠️  [CORS] Acceso denegado desde: https://rh-scraping.netlify.app
+
+DESPUÉS (Correcto):
+✅ [PROXY] Respuesta exitosa
+
+
+╔═══════════════════════════════════════════════════════════════════╗
+║  TU ARCHIVO .env DEBE QUEDAR ASÍ:                                 ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+# ===================================
+# CONFIGURACION DEL SERVIDOR PROXY
+# ===================================
+
+PORT=3000
+
+N8N_WEBHOOK_URL=https://devwebhook.personalizzimo.com/webhook/0e297e70-3cf5-48e5-a458-9f040840cf27
+
+# Dominios permitidos para CORS (separados por coma)
+ALLOWED_ORIGINS=http://localhost:4200,https://rh-scraping.netlify.app
+
+API_SECRET_KEY=c34e1c4184adb9eff3335a3a47b3ddaef13b55c77ba337ab5104c7cee2a98bdb
+
+NODE_ENV=development
+
+
+╔═══════════════════════════════════════════════════════════════════╗
+║  RESUMEN DE CAMBIOS                                               ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+❌ ANTES:
+   ALLOWED_ORIGIN=http://localhost:4200
+
+✅ DESPUÉS:
+   ALLOWED_ORIGINS=http://localhost:4200,https://rh-scraping.netlify.app
+
+NOTA: Es ALLOWED_ORIGINS (plural) con S al final
+
+
+╔═══════════════════════════════════════════════════════════════════╗
+║  ¿FUNCIONA?                                                       ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+SI FUNCIONA:
+✅ La búsqueda en https://rh-scraping.netlify.app muestra resultados
+✅ Terminal muestra: "✅ [PROXY] Respuesta exitosa"
+✅ NO hay errores de CORS
+
+SI NO FUNCIONA:
+❌ Verifica que copiaste la línea exacta con la S en ORIGINS
+❌ Verifica que NO hay espacios después de la coma
+❌ Asegúrate de reiniciar el proxy (Ctrl+C y npm start)
+❌ Recarga la página de Netlify (Ctrl+F5)
+
+
+═══════════════════════════════════════════════════════════════════════
+
+
+

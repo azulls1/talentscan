@@ -1,0 +1,77 @@
+╔════════════════════════════════════════════════════════════════════╗
+║              🚀 PASOS RÁPIDOS PARA SOLUCIONAR CORS                 ║
+╚════════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────────────────────────┐
+│  1️⃣  EDITAR ARCHIVO .env                                           │
+└────────────────────────────────────────────────────────────────────┘
+
+   Ubicación: server\.env
+
+   CAMBIAR:
+   ❌ ALLOWED_ORIGIN=http://localhost:4200
+
+   POR:
+   ✅ ALLOWED_ORIGINS=http://localhost:4200,https://amazing-tanuki-7b704f.netlify.app,https://rh-scraping.netlify.app
+
+   ⚠️  IMPORTANTE: Cambiar "ALLOWED_ORIGIN" por "ALLOWED_ORIGINS" (con S)
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  2️⃣  REINICIAR EL PROXY                                            │
+└────────────────────────────────────────────────────────────────────┘
+
+   En la terminal del proxy:
+
+   Ctrl + C  ← Detener
+   npm start ← Iniciar
+
+   VERIFICAR QUE FUNCIONA:
+   Debes ver: 🔐 CORS permitido: http://localhost:4200, https://amazing-tanuki-7b704f.netlify.app, https://rh-scraping.netlify.app
+
+   ✅ Si ves las 3 URLs = CORRECTO
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  3️⃣  PROBAR EN NETLIFY                                             │
+└────────────────────────────────────────────────────────────────────┘
+
+   1. Abrir: https://rh-scraping.netlify.app
+   2. Hacer búsqueda de prueba
+   3. Verificar que funciona sin errores
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  4️⃣  (OPCIONAL) ACTUALIZAR BUILD Y SUBIR A NETLIFY                │
+└────────────────────────────────────────────────────────────────────┘
+
+   Si hiciste cambios en Angular:
+
+   npm run build:prod
+
+   Luego arrastrar: dist/linkedin-n8n/browser/
+   A: https://app.netlify.com/drop
+
+
+═══════════════════════════════════════════════════════════════════════
+✅ LISTO!
+═══════════════════════════════════════════════════════════════════════
+
+Después de estos pasos:
+✅ CORS funcionando
+✅ App en Netlify conectada al proxy
+✅ Búsquedas funcionando sin errores
+
+═══════════════════════════════════════════════════════════════════════
+📖 MÁS INFORMACIÓN
+═══════════════════════════════════════════════════════════════════════
+
+Lee estos archivos para más detalles:
+- server/ACTUALIZAR-ENV.txt      → Instrucciones detalladas
+- SOLUCION-CORS-NETLIFY.md       → Guía completa
+- NETLIFY-DEPLOY.md              → Cómo deployar en Netlify
+
+═══════════════════════════════════════════════════════════════════════
+
+
+

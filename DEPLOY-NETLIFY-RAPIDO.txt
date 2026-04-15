@@ -1,0 +1,101 @@
+╔════════════════════════════════════════════════════════════════╗
+║          🚀 DEPLOY EN NETLIFY - MÉTODO MÁS RÁPIDO             ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ TU BUILD YA ESTÁ LISTO EN: dist/linkedin-n8n/browser/
+
+═══════════════════════════════════════════════════════════════════
+OPCIÓN 1: DRAG & DROP (2 minutos - RECOMENDADO)
+═══════════════════════════════════════════════════════════════════
+
+1. Ve a: https://app.netlify.com/drop
+
+2. Arrastra la carpeta: dist/linkedin-n8n/browser/
+
+3. Espera 30 segundos
+
+4. ¡LISTO! Te dará una URL como:
+   https://random-name-123456.netlify.app
+
+5. (Opcional) Cambiar nombre:
+   - Site settings → Change site name
+   - Ejemplo: linkedin-scraping-samael
+
+═══════════════════════════════════════════════════════════════════
+OPCIÓN 2: CON CLI (3 minutos)
+═══════════════════════════════════════════════════════════════════
+
+Paso 1: Instalar CLI
+---------------------
+npm install -g netlify-cli
+
+
+Paso 2: Login
+-------------
+netlify login
+
+
+Paso 3: Deploy
+--------------
+cd C:\Users\azull\OneDrive\Desktop\Linkedin-scraping\linkedin-n8n
+netlify deploy --prod
+
+
+Responde:
+---------
+? Publish directory: dist/linkedin-n8n/browser
+
+
+═══════════════════════════════════════════════════════════════════
+⚠️  IMPORTANTE DESPUÉS DEL DEPLOY
+═══════════════════════════════════════════════════════════════════
+
+1. COPIAR tu URL de Netlify:
+   Ejemplo: https://linkedin-scraping-samael.netlify.app
+
+2. ACTUALIZAR el archivo server/.env:
+
+   Cambiar:
+   ALLOWED_ORIGINS=http://localhost:4200
+
+   Por:
+   ALLOWED_ORIGINS=http://localhost:4200,https://tu-app.netlify.app
+
+3. REINICIAR el proxy:
+   cd server
+   Ctrl+C (para detener)
+   npm start
+
+═══════════════════════════════════════════════════════════════════
+✅ VERIFICAR QUE FUNCIONA
+═══════════════════════════════════════════════════════════════════
+
+1. Abrir: https://tu-app.netlify.app
+
+2. Hacer una búsqueda:
+   - Perfil: Desarrollador Frontend
+   - Lugar: México
+   - Click en "Buscar Perfiles"
+
+3. Si funciona: ¡ÉXITO! 🎉
+
+4. Si error CORS: Verificar paso 2 arriba ⬆️
+
+═══════════════════════════════════════════════════════════════════
+📝 NOTAS
+═══════════════════════════════════════════════════════════════════
+
+- Tu app estará disponible 24/7 GRATIS
+- Netlify te da HTTPS automático ✅
+- Cada vez que recompiles, arrastra la carpeta de nuevo
+- El webhook sigue protegido ✅
+
+═══════════════════════════════════════════════════════════════════
+
+¿NECESITAS MÁS AYUDA?
+Ver: NETLIFY-DEPLOY.md (guía completa)
+
+═══════════════════════════════════════════════════════════════════
+
+
+

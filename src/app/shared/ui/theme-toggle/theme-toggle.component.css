@@ -1,0 +1,15 @@
+/* Animación de rotación lenta para el icono del sol */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg); /* Inicio de la rotación */
+  }
+  to {
+    transform: rotate(360deg); /* Rotación completa */
+  }
+}
+
+/* Clase para aplicar animación lenta al icono del sol */
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite; /* Animación de 8 segundos, repetida infinitamente */
+}
+

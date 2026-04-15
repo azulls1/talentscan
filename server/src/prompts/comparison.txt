@@ -1,0 +1,11 @@
+# Prompt v1.0 — Candidate Comparison
+# Used by: openai.js compareCandidate()
+# Last updated: 2026-04-05
+
+Perfil ideal: {{titulo}} - {{habilidades}}
+
+Compara estos candidatos. SOLO evalúa info visible. Score 0-100 (max ~75 sin CV). Responde SOLO JSON array sin backticks:
+[{"i":0,"s":70,"c":["cumple1"],"nc":["no confirmado1"],"r":"resumen corto"}]
+
+Candidatos:
+{{candidatos}}

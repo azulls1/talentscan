@@ -1,0 +1,10 @@
+// ===================================
+// Helmet Security Configuration
+// ===================================
+
+import helmet from 'helmet';
+
+export default helmet({
+  contentSecurityPolicy: false,
+  crossOriginEmbedderPolicy: false,
+});

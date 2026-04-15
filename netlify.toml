@@ -1,0 +1,101 @@
+# ========================================
+# CONFIGURACIÓN DE NETLIFY
+# ========================================
+
+[build]
+  # Directorio donde está el build compilado
+  publish = "dist/linkedin-n8n/browser"
+
+  # Comando para compilar (opcional, puedes hacerlo manualmente)
+  command = "npm run build:prod"
+
+# ========================================
+# REDIRECTS - Para SPA (Single Page App)
+# ========================================
+# Redirige todas las rutas a index.html para que Angular maneje el routing
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# ========================================
+# HEADERS DE SEGURIDAD
+# ========================================
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Seguridad básica
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # Content Security Policy (CSP) - Ajustado para Angular
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://talentscan-api.iagentek.com.mx https://*;"
+
+# Headers para archivos estáticos (cache)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# ========================================
+# CONFIGURACIÓN DE NODE (para build)
+# ========================================
+
+[build.environment]
+  NODE_VERSION = "22.17.0"
+  NPM_VERSION = "10.9.2"
+
+# ========================================
+# CONTEXT: PRODUCCIÓN
+# ========================================
+
+[context.production]
+  command = "npm run build:prod"
+
+[context.production.environment]
+  NODE_ENV = "production"
+
+# ========================================
+# CONTEXT: PREVIEW (ramas de desarrollo)
+# ========================================
+
+[context.deploy-preview]
+  command = "npm run build:prod"
+
+# ========================================
+# NOTAS IMPORTANTES
+# ========================================
+#
+# 1. DESPUÉS DE DEPLOYAR:
+#    - Copia la URL de tu app (ej: https://tu-app.netlify.app)
+#    - Actualiza ALLOWED_ORIGINS en tu proxy con esta URL
+#    - Redeploy el proxy con la nueva variable
+#
+# 2. PARA DOMINIO CUSTOM:
+#    - Configura tu dominio en Netlify Dashboard
+#    - Actualiza ALLOWED_ORIGINS en el proxy
+#    - Actualiza CSP si es necesario
+#
+# 3. SEGURIDAD:
+#    - El webhook NO está expuesto en el build
+#    - Solo la URL del proxy es visible
+#    - Asegúrate de tener el proxy desplegado antes
+#
+# ========================================
+
+
+
